@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Secret</title>
+        <meta name="description" content="Valentines day">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="styles.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+    <body style="background-image: url(/bkg.jpg)">
+        <div>
+            <h1 id="title" style="color: whitesmoke; text-align: center; padding-top: 50px;">Wanna be my valentine?</h1>
+            <h1 id="titleSuccess" style="color: red; text-align: center; visibility: hidden; font-size: 60px;">Love you!!</h1>
+        </div>
+        <div>
+            <center style="padding-top: 50px;">
+                <button class="btn btn-light"style="width: 100px; height: 60px; font-size: 20px;" id="button1">Yes</button>
+                <button class="btn btn-dark" style="width: 100px; height: 60px; font-size: 20px;" id="button2">No</button>
+            </center>
+        </div>
+        <div>
+            <h3 style="visibility: hidden; text-align: center; padding-top: 70px;">TE IUBESC!!</h3>
+        </div>
+        <script>
+            let btn1 = document.getElementById("button1");
+            let btn1size = 100;
+            let fontsize = 20;
+            document.getElementById("button2").onclick = function(){
+                if(document.getElementById("button2").style.visibility != "hidden") {
+                btn1.style.width = btn1size + "px";
+                btn1.style.height = (btn1size-20) + "px"; 
+                btn1.style.fontSize = fontsize + "px";
+                btn1size += 10;
+                fontsize += 2;
+                }
+                if(fontsize > 24) {
+                    document.getElementById("button2").style.visibility = "hidden";
+                }
+            }
+            btn1.onclick = function() {
+                document.getElementById("button1").style.visibility = "hidden";
+                document.getElementById("button2").style.visibility = "hidden";
+                document.getElementById("title").style.visibility = "hidden";
+                document.getElementById("titleSuccess").style.visibility = "visible";
+            }
+            
+            
+        </script>
+    </body>
+</html>
